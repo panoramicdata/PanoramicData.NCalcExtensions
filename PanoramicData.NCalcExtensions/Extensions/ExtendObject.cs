@@ -5,13 +5,13 @@
 /// </summary>
 public partial interface IFunctionPrototypes
 {
-	[DisplayName("extendObject")]
+	[DisplayName("extend")]
 	[Description("Extends an existing object into a JObject with both the original and additional properties.")]
-	bool ExtendObject(
+	JObject ExtendObject(
 		[Description("The original object.")]
 		object originalObject,
-		[Description("The new properties to be added: Interlaced names and values. You must provide an even number of parameters, and names must evaluate to strings")]
-		JObject newProperties
+		[Description("The new properties to be added, as a list of interlaced names and values, such as list('c', 5). It must hold an even number of items, and names must evaluate to strings.")]
+		IList<object?> newProperties
 	);
 }
 

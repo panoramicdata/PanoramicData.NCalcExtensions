@@ -5,6 +5,7 @@ Keep upcoming changes under `## Unreleased`.
 creates a fresh `## Unreleased` section, commits the file, and then calls `Publish.ps1`.
 
 ## Unreleased
+- Fixed the `IFunctionPrototypes` metadata that tools read to list and describe the functions (#84): `isNullOrWhiteSpace()` and `extend()` were described under display names an expression cannot call (`IsNullOrWhiteSpace` and `extendObject`), and `extend()`'s prototype now gives its real return type and second parameter, a list of interlaced names and values. Added prototypes for `setProperties()` and `trim()`, which had none. A test now checks that every function has a prototype by the name an expression calls, unless it is a declared alias (`capitalise`, `humanise`, `timespan`).
 - Added an optional third `resolution` parameter to `humanize()` / `humanise()`, naming a time unit to round the output to. The value is rounded half away from zero to a whole number of that unit and nothing finer is shown, so `humanize(0.51428, 'weeks', 'hours')` returns `'3 days 14 hours'` and `humanize(0.51428, 'weeks', 'days')` returns `'4 days'`. `'weeks'` and `'years'` give a single count such as `'1 week'`; `'milliseconds'` adds a milliseconds component. Two-argument calls are unchanged.
 - Added public `TimeSpanHumanizer.Humanize(double value, TimeUnit timeUnit, TimeUnit? resolution = null)` and `TimeSpanHumanizer.Humanize(TimeSpan, TimeUnit? resolution = null)`, the implementation behind `humanize()`, so other code can produce identical text. Both throw `OverflowException` for a duration too large to represent.
 
