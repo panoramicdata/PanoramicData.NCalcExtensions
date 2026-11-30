@@ -5,7 +5,7 @@
 /// </summary>
 public partial interface IFunctionPrototypes
 {
-	[DisplayName("IsNullOrWhiteSpace")]
+	[DisplayName("isNullOrWhiteSpace")]
 	[Description("Determines whether a value is null, empty or whitespace.")]
 	bool IsNullOrWhiteSpace(
 		[Description("The value to be tested.")]

@@ -11,6 +11,15 @@ public partial interface IFunctionPrototypes
 		[Description("Interlaced keys and values. You must provide an even number of parameters, and names must evaluate to strings.")]
 		params object[] props
 	);
+
+	[DisplayName("setProperties")]
+	[Description("Adds properties to an existing object and returns it as a JObject. A property it already has cannot be set again.")]
+	JObject SetProperties(
+		[Description("The original object.")]
+		object original,
+		[Description("Interlaced names and values. You must provide an even number of them, and names must evaluate to strings.")]
+		params object[] properties
+	);
 }
 
 internal static class NewJObject

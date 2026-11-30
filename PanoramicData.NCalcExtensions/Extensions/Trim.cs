@@ -1,5 +1,18 @@
 ﻿namespace PanoramicData.NCalcExtensions.Extensions;
 
+/// <summary>
+/// Used to provide IntelliSense in Monaco editor
+/// </summary>
+public partial interface IFunctionPrototypes
+{
+	[DisplayName("trim")]
+	[Description("Removes white space from the start and end of a string.")]
+	string Trim(
+		[Description("The string to trim.")]
+		string text
+	);
+}
+
 internal static class Trim
 {
 	internal static void Evaluate(FunctionEventArgs functionArgs)
