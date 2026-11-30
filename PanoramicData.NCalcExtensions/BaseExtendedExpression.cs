@@ -37,7 +37,7 @@ public abstract class BaseExtendedExpression : Expression
 		Options = expressionOptions;
 		CultureInfo = cultureInfo;
 		_timeProvider = timeProvider ?? TimeProvider.System;
-		Parameters[StorageDictionaryParameterName] = StorageDictionary;
+		Parameters[StorageDictionaryParameterName] = new ExpressionStorage(StorageDictionary);
 		Parameters[SettingsParameterName] = new ExpressionSettings(expressionOptions, cultureInfo);
 		EvaluateFunction += Extend;
 		InitializeBuiltInParameters();
